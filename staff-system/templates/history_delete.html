@@ -1,0 +1,21 @@
+{% extends 'base.html' %}
+{% from 'macros.html' import icon, csrf with context %}
+{% block title %}Delete history entry{% endblock %}
+{% block breadcrumb %}Delete history entry{% endblock %}
+{% block content %}
+{% set errors=errors|default({}) %}
+<a class="back-link" href="{{ url_for('staff_detail',staff_pk=staff.id,_anchor='employment-history') }}">Back to employment history</a>
+<section class="page-header"><div><span class="eyebrow">Employment history · {{ staff.staff_id }}</span><h1>Delete history entry</h1><p>Review the entry for {{ staff.full_name }} before confirming.</p></div></section>
+{% if errors %}<div class="notice notice-error" role="alert"><p>{{ errors.get('_form') or errors.get('form') or 'The entry could not be deleted. Reload the latest entry and try again.' }}</p></div>{% endif %}
+{% if not action_token %}<p class="reference-reload"><a class="button button-secondary" href="{{ url_for('staff_history_delete',staff_pk=staff.id,history_id=history_entry.id) }}">Reload latest entry</a></p>{% endif %}
+<section class="panel form-section history-edit-form">
+  <div class="form-section-header"><span class="section-icon">{{ icon('calendar',22) }}</span><div><h2>Entry to delete</h2><p>Check the effective date, type and description.</p></div></div>
+  <dl class="reference-identity"><div><dt>Effective date</dt><dd>{{ history_entry.effective_date }}</dd></div><div><dt>Entry type</dt><dd>{{ history_entry.change_type|replace('_',' ')|title }}</dd></div>{% if history_entry.actor or history_entry.created_by_name %}<div><dt>Recorded by</dt><dd>{{ history_entry.actor or history_entry.created_by_name }}</dd></div>{% endif %}{% if history_entry.created_at %}<div><dt>Originally recorded</dt><dd>{{ history_entry.created_at }}</dd></div>{% endif %}</dl>
+  <div class="history-entry-preview"><h3>Description</h3><p>{{ history_entry.description }}</p></div>
+  <div class="notice notice-warning reference-impact"><p><strong>This deletion is recoverable.</strong> The entry will be hidden from the current employment history timeline. Authorized editors can restore it from Deleted history entries. The current staff profile will stay unchanged.</p></div>
+  <form method="post" action="{{ url_for('staff_history_delete',staff_pk=staff.id,history_id=history_entry.id) }}">
+    {{ csrf() }}<input type="hidden" name="action_token" value="{{ action_token }}">
+    <div class="form-actions"><a class="button button-secondary" href="{{ url_for('staff_detail',staff_pk=staff.id,_anchor='employment-history') }}">Cancel</a><button class="button button-danger-subtle" type="submit" {% if not action_token %}disabled{% endif %}>Confirm deletion</button></div>
+  </form>
+</section>
+{% endblock %}

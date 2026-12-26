@@ -1,0 +1,133 @@
+{% extends 'base.html' %}
+{% set page_title = 'Dashboard' %}
+{% set page_script = 'index.js' %}
+
+{% block content %}
+<main class="main-content" id="main">
+    <header class="page-header">
+        <div>
+            <h1>Dashboard</h1>
+            <p class="muted">
+                Welcome back,
+                <strong id="welcomeName">
+                    {{ g.current_user.full_name }}
+                </strong>.
+            </p>
+            <p class="muted" id="currentDate"></p>
+        </div>
+        <button class="button" id="refreshButton">Refresh Dashboard</button>
+    </header>
+    <div class="info-notice">Employee profiles come from the Staff workspace. Manage contracts and personnel files here.</div>
+    <div id="errorMessage" class="error-message" role="alert" hidden>
+    </div>
+    <!-- Statistics -->
+    <section class="statistics">
+        <a href="/employees" class="stat-card">
+            <p>Total Employees</p>
+            <h2 id="totalEmployees">--</h2>
+            <span class="stat-description">All employee records</span>
+        </a>
+        <a href="/employees" class="stat-card green">
+            <p>Active Employees</p>
+            <h2 id="activeEmployees">--</h2>
+            <span class="stat-description" id="inactiveDescription">Loading employee information...</span>
+        </a>
+        <a href="/contracts" class="stat-card">
+            <p>Total Contracts</p>
+            <h2 id="totalContracts">--</h2>
+            <span class="stat-description">All employment contracts</span>
+        </a>
+        <a href="/contracts" class="stat-card orange">
+            <p>Expiring Soon</p>
+            <h2 id="expiringContracts">--</h2>
+            <span class="stat-description">
+                Expiring {{ expiry_window }}
+            </span>
+        </a>
+        <a href="/contracts" class="stat-card red">
+            <p>Expired Contracts</p>
+            <h2 id="expiredContracts">--</h2>
+            <span class="stat-description">Contracts requiring attention</span>
+        </a>
+        <a href="/documents" class="stat-card" id="documentStatCard" hidden>
+            <p>Personnel Documents</p>
+            <h2 id="totalDocuments">--</h2>
+            <span class="stat-description" id="documentDescription">Employee-related documents</span>
+        </a>
+        <a href="/settings" class="stat-card" id="userStatCard" hidden>
+            <p>System Users</p>
+            <h2 id="totalUsers">--</h2>
+            <span class="stat-description" id="userDescription">System user accounts</span>
+        </a>
+    </section>
+    <!-- Dashboard charts -->
+    <section class="chart-grid">
+        <div class="content-card">
+            <h3>Employees by Department</h3>
+            <p class="muted">Distribution of employees across departments.</p>
+            <div id="departmentChart">Loading department information...</div>
+        </div>
+        <div class="content-card">
+            <h3>Contract Status</h3>
+            <p class="muted">Current employment contract distribution.</p>
+            <div class="donut-container">
+                <div class="donut" id="contractDonut">
+                    <div class="donut-center">
+                        <strong id="donutTotal">--</strong>
+                        <span>Contracts</span>
+                    </div>
+                </div>
+            </div>
+            <div class="legend" id="contractLegend">
+            </div>
+        </div>
+    </section>
+    <!-- Upcoming contract expiry -->
+    <section class="content-card">
+        <div class="alert-header">
+            <h3>Contract Expiry Alerts</h3>
+            <a href="/contracts" class="record-link">View All Contracts</a>
+        </div>
+        <p class="muted">
+            Employment contracts expiring {{ expiry_window }}.
+        </p>
+        <div id="expiryAlerts">Loading contract alerts...</div>
+    </section>
+    <!-- Expired contracts -->
+    <section class="content-card">
+        <h3>Expired Contracts</h3>
+        <p class="muted">Employment contracts that have passed their end date.</p>
+        <div id="expiredAlerts">Loading expired contracts...</div>
+    </section>
+    <!-- Quick actions -->
+    <section class="content-card">
+        <h3>Quick Actions</h3>
+        <div class="quick-actions">
+            <a href="/employees" class="quick-action">
+                <strong>View Employees</strong>
+                <span>Employee directory</span>
+            </a>
+            <a href="/contracts" class="quick-action">
+                <strong>View Contracts</strong>
+                <span>Employment contracts</span>
+            </a>
+            <a href="/contracts/add" class="quick-action" id="quickAddContract" hidden>
+                <strong>Add Contract</strong>
+                <span>Create employment contract</span>
+            </a>
+            <a href="/documents/upload" class="quick-action" id="quickUploadDocument" hidden>
+                <strong>Upload Document</strong>
+                <span>Add personnel files</span>
+            </a>
+            <a href="/settings" class="quick-action" id="quickSettings" hidden>
+                <strong>Manage Users</strong>
+                <span>System accounts and roles</span>
+            </a>
+        </div>
+    </section>
+    <footer class="footer">
+        <p id="lastUpdated"></p>
+        {{ profile.name }} · Contract workspace
+    </footer>
+</main>
+{% endblock %}

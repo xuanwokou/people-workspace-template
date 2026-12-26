@@ -1,0 +1,12 @@
+{% extends 'base.html' %}
+{% block title %}Staff information checklist{% endblock %}
+{% block breadcrumb %}Information checklist{% endblock %}
+{% block content %}
+<a class="back-link" href="{{ url_for('staff_detail',staff_pk=staff.id) }}">Back to profile</a>
+<section class="page-header"><div><span class="eyebrow">{{ staff.staff_id }}</span><h1>Staff information checklist</h1><p>This checklist covers 25 fields. Optional personal data is recorded only when relevant and authorized.</p></div><a class="button button-primary" href="{{ url_for('staff_edit',staff_pk=staff.id) }}">Edit profile</a></section>
+<div class="panel"><h2>Core requirements</h2><p><strong>{{ summary.core_required_present }} of {{ summary.core_required_total }}</strong> required system fields recorded. Staff ID and employment status remain required even if a file omits them.</p><p>{{ summary.source_recorded_count }} of {{ summary.source_owned_count }} staff-owned template items are recorded or explicitly not applicable. Three items are managed in the contract workspace. These counts are not a compliance score and do not make optional fields mandatory.</p></div>
+<section class="panel"><div class="table-wrap"><table><thead><tr><th scope="col">Source column</th><th scope="col">Information</th><th scope="col">Owner</th><th scope="col">State</th></tr></thead><tbody>
+{% for item in summary['items'] %}<tr><td>{{ item.column }}</td><td>{{ item.label }}</td><td>{{ item.owner }}</td><td>{{ item.state|replace('_',' ')|title }}</td></tr>{% endfor %}
+</tbody></table></div></section>
+<div class="workspace-note"><p>Document headings do not establish whether HR needs a number, a file or a status. This version provides optional restricted status and file references. Confirm any additional identifier collection with HR first.</p></div>
+{% endblock %}

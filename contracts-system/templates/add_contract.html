@@ -1,0 +1,75 @@
+{% extends 'base.html' %}
+{% set page_title = 'Edit Contract' if contract_id else 'Add Contract' %}
+{% set page_script = 'record-forms.js' %}
+{% block page_attributes %}data-contract-id="{{ contract_id | default('') }}"{% endblock %}
+
+{% block content %}
+<main class="main-content" id="main">
+    <a href="/contracts" class="back-link">&larr; Back to Contract Management</a>
+    <h1>{{ 'Edit Contract' if contract_id else 'Add New Contract' }}</h1>
+    <p class="muted">
+        {{ 'Update the contract while keeping the employee link.' if contract_id else 'Create a new employment contract.' }}
+    </p>
+    <section class="form-card">
+        <h3>Contract Information</h3>
+        <p class="identity-help">Employee references come from the Staff workspace. A staff-code correction does not change the linked person.</p>
+        <p class="muted">Fields marked with * are required.</p>
+        <div id="errorMessage" class="message error-message" role="alert" hidden>
+        </div>
+        <div id="successMessage" class="message success-message" role="status" hidden>
+        </div>
+        <form id="contractForm">
+            <div class="form-grid">
+                <div>
+                    <label for="contractNumber">
+                        Contract Number
+                        <span class="required">*</span>
+                    </label>
+                    <input type="text" id="contractNumber" placeholder="e.g. CT-001" maxlength="50" required>
+                </div>
+                <div>
+                    <label for="staffId">
+                        Employee
+                        <span class="required">*</span>
+                    </label>
+                    <select id="staffId" name="staff_uuid" required>
+                        <option value="">Select Employee</option>
+                    </select>
+                </div>
+                <div class="full-width">
+                    <label for="contractType">
+                        Contract Type
+                        <span class="required">*</span>
+                    </label>
+                    <select id="contractType" required>
+                        <option value="">Select Contract Type</option>
+                        {% for category in profile.contract_types %}
+                            <option value="{{ category }}">{{ category }}</option>
+                        {% endfor %}
+                    </select>
+                </div>
+                <div>
+                    <label for="startDate">
+                        Start Date
+                        <span class="required">*</span>
+                    </label>
+                    <input type="date" id="startDate" required>
+                </div>
+                <div>
+                    <label for="endDate">End Date</label>
+                    <input type="date" id="endDate">
+                    <p class="help-text">Leave empty if there is no fixed expiry date.</p>
+                </div>
+                <div class="full-width">
+                    <label for="notes">Notes</label>
+                    <textarea id="notes" maxlength="5000" placeholder="Enter additional contract information..."></textarea>
+                </div>
+            </div>
+            <div class="form-actions">
+                <a href="/contracts" class="button button-secondary">Cancel</a>
+                <button type="submit" class="button" id="saveButton" disabled>Save Contract</button>
+            </div>
+        </form>
+    </section>
+</main>
+{% endblock %}

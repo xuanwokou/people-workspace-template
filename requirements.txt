@@ -1,0 +1,2 @@
+-r staff-system/requirements-lock.txt
+-r contracts-system/requirements.txt

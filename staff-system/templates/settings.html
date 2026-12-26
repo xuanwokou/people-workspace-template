@@ -1,0 +1,19 @@
+{% extends 'base.html' %}
+{% from 'macros.html' import icon, csrf with context %}
+{% block title %}Reference data{% endblock %}{% block breadcrumb %}Reference data{% endblock %}
+{% block content %}
+{% set errors=errors|default({}) %}{% set reference_usage=reference_usage|default({}) %}
+<section class="page-header"><div><span class="eyebrow">Workspace administration</span><h1>Reference data</h1><p>Keep staff categories consistent across the organization.</p></div><span class="access-label">{{ icon('shield',17) }}Administrator only</span></section>
+{% if errors %}<div class="notice notice-error" role="alert"><p>{{ errors.get('label') or errors.get('group') or errors.get('_form') or 'Please check the reference value and try again.' }}</p></div>{% endif %}
+<div class="reference-grid">
+{% for group,title,description in [('departments','Departments','Organizational teams and functions'),('positions','Positions','Job titles used in staff profiles'),('locations','Work locations','Offices and locations where staff work'),('employment_types','Employment types','Fixed employment arrangements'),('statuses','Staff statuses','Current employment status labels')] %}
+<section class="panel reference-panel" id="reference-group-{{ group }}">
+  <div class="panel-header"><div><h2>{{ title }}</h2><p>{{ description }}</p></div><span class="count-badge">{{ reference.get(group,[])|length }}</span></div>
+  <ul class="reference-list">{% for item in reference.get(group,[]) %}{% set usage_count=reference_usage.get(item.id,0) %}<li><div class="reference-item-copy"><span class="reference-item-label">{{ item.label }}</span>{% if not item.active %}<span class="status-badge status-muted">Inactive</span>{% endif %}<span class="reference-item-usage">Used by {{ usage_count }} staff profile{{ '' if usage_count == 1 else 's' }}</span></div>{% if group != 'employment_types' %}<div class="reference-item-actions"><a class="button button-secondary button-small" href="{{ url_for('reference_edit',reference_id=item.id) }}" aria-label="Edit {{ item.label }} reference value">{{ icon('edit',15) }}Edit</a><a class="button button-danger-subtle button-small" href="{{ url_for('reference_delete',reference_id=item.id) }}" aria-label="Review deletion of {{ item.label }} reference value">Delete</a></div>{% endif %}</li>{% else %}<li class="text-secondary">No values yet</li>{% endfor %}</ul>
+  {% if group == 'employment_types' %}<p class="reference-fixed-note"><strong>Fixed, read-only choices:</strong> Full-time, Part-time and Internship. These labels cannot be added, edited or deleted here. Inactive historical values remain available for reviewing existing profiles.</p>
+  {% else %}<form method="post" class="reference-add">{{ csrf() }}<input type="hidden" name="group" value="{{ group }}"><div class="field"><label class="sr-only" for="label-{{ group }}">New {{ title|lower }} value</label><input id="label-{{ group }}" name="label" placeholder="Add {{ title|lower }} value" maxlength="100" required></div><button type="submit" class="button button-secondary button-small" aria-label="Add {{ title|lower }} value">{{ icon('plus',18) }}Add</button></form>{% endif %}
+</section>
+{% endfor %}
+</div>
+<div class="workspace-note">{{ icon('building',18) }}<p>Shared label changes appear wherever the value is used. Values used by staff profiles cannot be deleted; deactivate them to hide them from new selections.</p></div>
+{% endblock %}

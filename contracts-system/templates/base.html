@@ -1,0 +1,34 @@
+{% set expiry_window = 'today' if profile.expiry_days == 0 else 'within ' ~ profile.expiry_days ~ (' day' if profile.expiry_days == 1 else ' days') -%}
+<!doctype html>
+<html lang="en" style="--accent: {{ profile.accent }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="csrf-token" content="{{ csrf_token() }}">
+  <meta name="theme-color" content="{{ profile.accent }}">
+  <title>{{ page_title }} · Contracts · {{ profile.name }}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='workspace.css') }}">
+</head>
+<body {% if public_page %}class="auth-page"{% else %}data-user-role="{{ g.current_user.role }}"{% endif %}
+      data-expiry-days="{{ profile.expiry_days }}" data-expiry-window="{{ expiry_window }}" {% block page_attributes %}{% endblock %}>
+{% if public_page %}
+  <main class="login-card">
+    <header class="workspace-brand">
+      {% include '_identity.html' %}
+    </header>
+    {% block account_form %}{% endblock %}
+  </main>
+{% else %}
+  <a class="skip-link" href="#main">Skip to main content</a>
+  {% include '_sidebar.html' %}
+  {% block content %}{% endblock %}
+{% endif %}
+  <script src="{{ url_for('static', filename='auth.js') }}"></script>
+  {% if not public_page %}
+  <script src="{{ url_for('static', filename='integration.js') }}"></script>
+  {% endif %}
+  {% if page_script %}
+  <script src="{{ url_for('static', filename=page_script) }}"></script>
+  {% endif %}
+</body>
+</html>

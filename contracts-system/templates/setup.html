@@ -1,0 +1,40 @@
+{% extends 'base.html' %}
+{% set public_page = true %}
+{% set page_title = 'Initial setup' %}
+
+{% block account_form %}
+<h1>Create administrator</h1>
+<p>Set up the first account for contracts and personnel documents. This workspace has its own login.</p>
+{% if errors %}
+  <div class="alert-error" role="alert">
+  {% for message in errors.values() %}
+    <p>{{ message }}</p>
+  {% endfor %}
+  </div>
+{% endif %}
+<form method="post" action="{{ url_for('setup') }}">
+  <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+  <div class="form-group">
+    <label for="username">Username</label>
+    <input id="username" name="username" value="{{ form.get('username', '') }}" maxlength="80" autocomplete="username" required>
+  </div>
+  <div class="form-group">
+    <label for="full_name">Display name</label>
+    <input id="full_name" name="full_name" value="{{ form.get('full_name', '') }}" maxlength="150" autocomplete="name" required>
+  </div>
+  <div class="form-group">
+    <label for="email">Account email</label>
+    <input id="email" type="email" name="email" value="{{ form.get('email', '') }}" maxlength="150" autocomplete="email" required>
+  </div>
+  <div class="form-group">
+    <label for="password">Password <span class="hint">12–128 characters</span></label>
+    <input id="password" type="password" name="password" minlength="12" maxlength="128" autocomplete="new-password" required>
+  </div>
+  <div class="form-group">
+    <label for="password_confirm">Confirm password</label>
+    <input id="password_confirm" type="password" name="password_confirm" minlength="12" maxlength="128" autocomplete="new-password" required>
+  </div>
+  <button class="button" type="submit">Create administrator</button>
+</form>
+<p class="footnote">Setup closes when the first account is created.</p>
+{% endblock %}

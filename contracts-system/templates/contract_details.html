@@ -1,0 +1,101 @@
+{% extends 'base.html' %}
+{% set page_title = 'Contract Details' %}
+{% set page_script = 'contract-details.js' %}
+{% block page_attributes %}data-contract-id="{{ contract_id }}"{% endblock %}
+
+{% block content %}
+<main class="main-content" id="main">
+    <a href="/contracts" class="back-link">&larr; Back to Contract Management</a>
+    <h1>Contract Details</h1>
+    <p id="errorMessage" class="error" role="alert"></p>
+    <div id="contractContent" hidden>
+        <!-- Contract header -->
+        <section class="card">
+            <div class="contract-header">
+                <div class="contract-title">
+                    <h2 id="contractTitle"></h2>
+                    <p class="muted" id="contractSubtitle"></p>
+                    <span class="badge" id="contractBadge"></span>
+                </div>
+                <div class="actions">
+                    <a class="button" id="editButton" href="/contracts/{{ contract_id }}/edit">Edit Contract</a>
+                    <button class="button button-danger" id="deleteButton" type="button">Delete Contract</button>
+                </div>
+            </div>
+        </section>
+        <!-- Contract information -->
+        <section class="card">
+            <h3>Contract Information</h3>
+            <div class="info-grid">
+                <div class="info-item">
+                    <label>Contract Number</label>
+                    <div id="contractNumber"></div>
+                </div>
+                <div class="info-item">
+                    <label>Employee Name</label>
+                    <div>
+                        <a id="employeeLink" class="employee-link"></a>
+                    </div>
+                </div>
+                <div class="info-item">
+                    <label>Staff ID</label>
+                    <div id="staffId"></div>
+                </div>
+                <div class="info-item">
+                    <label>Contract Type</label>
+                    <div id="contractType"></div>
+                </div>
+                <div class="info-item">
+                    <label>Start Date</label>
+                    <div id="startDate"></div>
+                </div>
+                <div class="info-item">
+                    <label>End Date</label>
+                    <div id="endDate"></div>
+                </div>
+                <div class="info-item">
+                    <label>Status</label>
+                    <div id="contractStatus"></div>
+                </div>
+                <div class="info-item">
+                    <label>Days Remaining</label>
+                    <div id="daysRemaining"></div>
+                </div>
+            </div>
+        </section>
+        <!-- Contract notes -->
+        <section class="card">
+            <h3>Notes</h3>
+            <p class="notes" id="contractNotes"></p>
+        </section>
+        <!-- Contract attachment -->
+        <section class="card manage-only">
+            <h3>Contract Attachment</h3>
+            <div class="attachment-box">
+                <h4 id="attachmentTitle">No contract file uploaded</h4>
+                <p class="muted" id="attachmentInfo">Upload an employment contract document.</p>
+                <input type="file" id="contractFile" accept=".pdf,application/pdf" hidden>
+                <button class="button" id="uploadButton" type="button">Upload Contract</button>
+                <a class="button" id="downloadButton" hidden>Download Contract</a>
+                <button class="button button-danger" id="removeFileButton" type="button" hidden>Remove File</button>
+                <p class="muted">PDF only · Maximum 10 MiB</p>
+                <p id="uploadMessage" role="status"></p>
+            </div>
+        </section>
+        <!-- Record information -->
+        <section class="card">
+            <h3>Record Information</h3>
+            <div class="info-grid">
+                <div class="info-item">
+                    <label>Created At</label>
+                    <div id="createdAt"></div>
+                </div>
+                <div class="info-item">
+                    <label>Last Updated</label>
+                    <div id="updatedAt"></div>
+                </div>
+            </div>
+        </section>
+    </div>
+</main>
+{% endblock %}

@@ -1,0 +1,32 @@
+{% for title,keys in profile_sections %}
+<section class="panel form-section">
+  <div class="form-section-header"><span class="section-icon">{{ icon('file',22) }}</span><div><h2>{{ title }}</h2><p>Optional information. Visible only to HR editors and administrators.</p></div></div>
+  <div class="form-grid">
+  {% for key in keys %}
+    <div class="field">
+      <label for="{{ key }}">{{ profile_labels[key] }}</label>
+      {% if key in multiline_fields %}
+      <textarea id="{{ key }}" name="{{ key }}" rows="3" maxlength="{{ 3000 if key=='assignment_experience' else 2000 }}" {% if errors.get(key) %}aria-invalid="true" aria-describedby="{{ key }}-error"{% endif %}>{{ form.get(key,'') }}</textarea>
+      {% else %}
+      <input id="{{ key }}" name="{{ key }}" type="{{ 'email' if key in ['personal_email','work_email'] else ('date' if key=='date_of_birth' else ('tel' if key in ['whatsapp','emergency_contact_phone'] else 'text')) }}" value="{{ form.get(key,'') }}" {% if key in profile_choices %}list="{{ key }}-choices"{% endif %} maxlength="{{ 254 if key in ['personal_email','work_email'] else (40 if key in ['whatsapp','emergency_contact_phone'] else (80 if key=='gender' else (150 if key=='emergency_contact_name' else (100 if key=='emergency_contact_relationship' else 200)))) }}" {% if errors.get(key) %}aria-invalid="true" aria-describedby="{{ key }}-error"{% endif %}>
+      {% if key in profile_choices %}<datalist id="{{ key }}-choices">{% for choice in profile_choices[key] %}<option value="{{ choice }}">{% endfor %}</datalist><p class="field-help">Use your approved terminology.</p>{% endif %}
+      {% endif %}
+      {{ field_error(errors,key) }}
+      {% if key=='current_address' %}<p class="field-help">Residential address, separate from the work location above.</p>{% endif %}
+      {% if key in ['personal_email','work_email'] %}<p class="field-help">Separate from the retained legacy contact email. It is not added to the shared staff API or standard CSV export.</p>{% endif %}
+    </div>
+  {% endfor %}
+  </div>
+</section>
+{% endfor %}
+<section class="panel form-section">
+  <div class="form-section-header"><span class="section-icon">{{ icon('shield',22) }}</span><div><h2>Restricted document checklist</h2><p>Record the collection status. {% if config.DOCUMENT_HOSTS %}Approved HTTPS hosts are {{ config.DOCUMENT_HOSTS|join(", ") }}.{% else %}File links are disabled until an approved host is configured.{% endif %} Do not enter identity, tax or insurance numbers here.</p></div></div>
+  {% for item in documents %}
+  <fieldset class="form-grid"><legend>{{ item.label }}</legend>
+    <div class="field"><label for="doc_{{ item.kind }}_status">{{ item.label }} status</label><select id="doc_{{ item.kind }}_status" name="doc_{{ item.kind }}_status">{% for code,label in document_statuses %}<option value="{{ code }}" {% if form.get('doc_'+item.kind+'_status',item.status)==code %}selected{% endif %}>{{ label }}</option>{% endfor %}</select>{{ field_error(errors,'doc_'+item.kind+'_status') }}</div>
+    <div class="field"><label for="doc_{{ item.kind }}_url">{{ item.label }} file reference</label><input type="url" id="doc_{{ item.kind }}_url" name="doc_{{ item.kind }}_url" maxlength="2000" placeholder="https://{{ config.DOCUMENT_HOSTS|first|default('files.example.test') }}/..." value="{{ form.get('doc_'+item.kind+'_url',item.document_url) }}">{{ field_error(errors,'doc_'+item.kind+'_url') }}</div>
+  </fieldset>
+  {% endfor %}
+  <p class="field-help">Received and verified are separate statuses. Only HR should confirm verification. File access continues to follow the approved storage permissions.</p>
+</section>
+<section class="panel form-section"><h2>Personnel and contract records</h2><p>Current contract start and end dates, signed contracts and contract files are maintained by the personnel and contract module. They are not duplicated or inferred from this staff profile.</p></section>

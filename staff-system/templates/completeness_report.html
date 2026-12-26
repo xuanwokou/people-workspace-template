@@ -1,0 +1,11 @@
+{% extends 'base.html' %}
+{% from 'macros.html' import pagination with context %}
+{% block title %}Information completeness{% endblock %}
+{% block breadcrumb %}Information completeness{% endblock %}
+{% block content %}
+<section class="page-header"><div><span class="eyebrow">HR review</span><h1>Information completeness</h1><p>Separate required system fields, optional staff information and contract-module ownership.</p></div><a class="button button-secondary" href="{{ url_for('import_preview') }}">Preview Masterlist file</a></section>
+<div class="notice notice-info"><p>The source has 25 fields: 22 staff-owned items and 3 contract-owned items. Optional personal information is not required to save a profile.</p></div>
+<section class="panel"><div class="table-wrap"><table><thead><tr><th scope="col">Staff member</th><th scope="col">Required fields</th><th scope="col">Optional source items recorded</th><th scope="col">Review</th></tr></thead><tbody>
+{% for item in records %}<tr><td>{{ item.full_name }}<br><span class="text-secondary">{{ item.staff_id }}</span></td><td>{{ item.core_present }} / 6</td><td>{{ item.source_recorded }} / 22</td><td><a href="{{ url_for('staff_completeness',staff_pk=item.id) }}">View checklist</a></td></tr>{% else %}<tr><td colspan="4">No staff profiles recorded.</td></tr>{% endfor %}
+</tbody></table></div></section>{{ pagination(page,pages) }}
+{% endblock %}

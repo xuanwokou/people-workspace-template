@@ -1,0 +1,74 @@
+{% extends 'base.html' %}
+{% set page_title = 'Upload Document' %}
+{% set page_script = 'record-forms.js' %}
+
+{% block content %}
+<main class="main-content" id="main">
+    <a href="/documents" class="back-link">&larr; Back to Personnel Documents</a>
+    <h1>Upload Personnel Document</h1>
+    <p class="muted">Upload and organise employee-related documents.</p>
+    <div class="info-notice">Use only personnel files authorized for this local workspace.</div>
+    <section class="form-card">
+        <h3>Document Information</h3>
+        <p class="document-category-help">Choose a personnel category below. Attach signed contracts directly to the contract record.</p>
+        <p class="muted">Fields marked with * are required.</p>
+        <!-- Error and success messages -->
+        <div id="errorMessage" class="message error-message" role="alert" hidden>
+        </div>
+        <div id="successMessage" class="message success-message" role="status" hidden>
+        </div>
+        <form id="documentForm" enctype="multipart/form-data">
+            <div class="form-grid">
+                <!-- Employee selection -->
+                <div>
+                    <label for="staffId">
+                        Employee
+                        <span class="required">*</span>
+                    </label>
+                    <select id="staffId" name="staff_uuid" required>
+                        <option value="">Select Employee</option>
+                    </select>
+                </div>
+                <!-- Document category -->
+                <div>
+                    <label for="documentType">
+                        Document Category
+                        <span class="required">*</span>
+                    </label>
+                    <select id="documentType" name="document_type" required>
+                        <option value="">Select Document Category</option>
+                    </select>
+                </div>
+                <!-- File selection -->
+                <div class="full-width">
+                    <label for="documentFile">
+                        Select PDF File
+                        <span class="required">*</span>
+                    </label>
+                    <div class="upload-area">
+                        <h3>Choose Personnel Document</h3>
+                        <p class="muted">Select a PDF file from your computer.</p>
+                        <input type="file" id="documentFile" name="file" accept=".pdf,application/pdf" required>
+                        <p class="file-info" id="fileInfo">
+                        </p>
+                        <p class="help-text">
+                            Supported format: PDF |
+                            Maximum size: 10 MiB
+                        </p>
+                    </div>
+                </div>
+                <!-- Notes -->
+                <div class="full-width">
+                    <label for="notes">Notes</label>
+                    <textarea id="notes" name="notes" maxlength="5000" placeholder="Enter additional document information..."></textarea>
+                </div>
+            </div>
+            <!-- Form buttons -->
+            <div class="form-actions">
+                <a href="/documents" class="button button-secondary">Cancel</a>
+                <button type="submit" class="button" id="uploadButton" disabled>Upload Document</button>
+            </div>
+        </form>
+    </section>
+</main>
+{% endblock %}

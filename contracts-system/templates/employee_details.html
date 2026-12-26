@@ -1,0 +1,67 @@
+{% extends 'base.html' %}
+{% set page_title = 'Employee Details' %}
+{% set page_script = 'employee-details.js' %}
+{% block page_attributes %}data-staff-uuid="{{ staff_uuid|default(staff_id|default('')) }}"{% endblock %}
+
+{% block content %}
+<main class="main-content" id="main">
+    <a href="/employees" class="back-link">&larr; Back to Employee Management</a>
+    <h1>Employee Details</h1>
+    <a class="button button-secondary workspace-profile-link" href="{{ config.STAFF_WORKSPACE_URL.rstrip('/') }}/staff/{{ staff_uuid|default(staff_id|default('')) }}">Open staff profile</a>
+    <p id="errorMessage" class="error" role="alert"></p>
+    <div id="employeeContent" hidden>
+        <section class="card">
+            <div class="profile">
+                <div class="avatar" id="avatar"></div>
+                <div>
+                    <h2 id="profileName"></h2>
+                    <p class="muted" id="profilePosition"></p>
+                    <span class="badge" id="profileStatus"></span>
+                </div>
+            </div>
+        </section>
+        <section class="card">
+            <h3>Employee Information</h3>
+            <div class="info-grid">
+                <div class="info-item">
+                    <label>Staff ID</label>
+                    <div id="staffId"></div>
+                </div>
+                <div class="info-item">
+                    <label>Full Name</label>
+                    <div id="fullName"></div>
+                </div>
+                <div class="info-item">
+                    <label>Department</label>
+                    <div id="department"></div>
+                </div>
+                <div class="info-item">
+                    <label>Position</label>
+                    <div id="position"></div>
+                </div>
+                <div class="info-item">
+                    <label>Employment Status</label>
+                    <div id="status"></div>
+                </div>
+            </div>
+        </section>
+        <section class="card">
+            <h3>Related Records</h3>
+            <div class="module-grid">
+                <div class="module-card">
+                    <h3>Employment Contracts</h3>
+                    <p class="muted">Employment contracts linked to this employee.</p>
+                    <div id="employeeContracts">Loading contracts...</div>
+                    <p id="contractCount" class="muted"></p>
+                </div>
+                <div class="module-card manage-only">
+                    <h3>Personnel Documents</h3>
+                    <p class="muted">Documents linked to this employee.</p>
+                    <div id="employeeDocuments">Loading documents...</div>
+                    <p id="documentCount" class="muted"></p>
+                </div>
+            </div>
+        </section>
+    </div>
+</main>
+{% endblock %}

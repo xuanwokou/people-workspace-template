@@ -1,0 +1,20 @@
+{% macro nav_link(path, title) %}
+  {% set active = request.path == path or request.path.startswith(path + '/') %}
+  <a href="{{ path }}"{% if active %} aria-current="page"{% endif %}>{{ title }}</a>
+{% endmacro %}
+<aside class="sidebar">
+  <a class="workspace-brand" href="/">{% include '_identity.html' %}</a>
+  <nav aria-label="Contract workspace">
+    {{ nav_link('/', 'Dashboard') }}
+    {{ nav_link('/employees', 'Employee Management') }}
+    {{ nav_link('/contracts', 'Contract Management') }}
+    {% if g.current_user.can_manage_records %}
+    {{ nav_link('/documents', 'Personnel Documents') }}
+    {% endif %}
+    {% if g.current_user.is_admin %}
+    {{ nav_link('/settings', 'Settings') }}
+    {% endif %}
+  </nav>
+  <a class="cross-workspace-link" href="{{ config.STAFF_WORKSPACE_URL }}">Staff workspace <span aria-hidden="true">↗</span></a>
+  <p class="workspace-help">Edit employee profiles in the Staff workspace.</p>
+</aside>

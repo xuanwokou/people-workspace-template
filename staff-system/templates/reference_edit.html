@@ -1,0 +1,26 @@
+{% extends 'base.html' %}
+{% from 'macros.html' import icon, csrf, field_error with context %}
+{% block title %}Edit reference value{% endblock %}
+{% block breadcrumb %}Edit reference value{% endblock %}
+{% block content %}
+{% set form = form|default({}) %}{% set errors = errors|default({}) %}
+{% set category = {'departments':'Department','positions':'Position','locations':'Work location','employment_types':'Employment type','statuses':'Staff status'}.get(reference_value.group_name, reference_value.group_name) %}
+{% set is_locked = reference_value.group_name == 'employment_types' or locked|default(false) %}
+<a class="back-link" href="{{ url_for('settings_admin', _anchor='reference-group-' + reference_value.group_name) }}">Back to reference data</a>
+<section class="page-header"><div><span class="eyebrow">Workspace administration · {{ category }}</span><h1>Edit reference value</h1><p>Update the shared label and its availability for new selections.</p></div><span class="access-label">{{ icon('shield',17) }}Administrator only</span></section>
+{% if errors %}<div class="notice notice-error" role="alert"><p>{{ errors.get('_form') or errors.get('form') or 'Review the highlighted fields before saving.' }}</p></div>{% endif %}
+{% if errors.get('_form') and not edit_token %}<p class="reference-reload"><a class="button button-secondary" href="{{ url_for('reference_edit', reference_id=reference_value.id) }}">Reload latest value</a></p>{% endif %}
+{% if is_locked %}<div class="notice notice-info"><p>Employment types are fixed as Full-time, Part-time and Internship. These values cannot be changed here.</p></div>{% endif %}
+<form class="panel form-section reference-edit-form" method="post" action="{{ url_for('reference_edit', reference_id=reference_value.id) }}">
+  {{ csrf() }}<input type="hidden" name="edit_token" value="{{ edit_token }}">
+  <div class="form-section-header"><span class="section-icon">{{ icon('settings',22) }}</span><div><h2>Reference details</h2><p>Staff profiles keep the same reference when its label changes.</p></div></div>
+  <dl class="reference-identity"><div><dt>Category</dt><dd>{{ category }}</dd></div><div><dt>Reference code</dt><dd class="monospace">{{ reference_value.code }}</dd></div><div><dt>Reference ID</dt><dd>{{ reference_value.id }}</dd></div></dl>
+  <p class="field-help reference-identity-help">Category, code and reference ID stay fixed. Changing the shared label updates its display wherever this reference is used.</p>
+  <div class="form-grid">
+    <div class="field"><label for="label">Label <span aria-hidden="true">*</span></label><input id="label" name="label" value="{{ form.get('label',reference_value.label) }}" maxlength="100" required {% if errors.get('label') %}aria-invalid="true" aria-describedby="label-error"{% endif %} {% if is_locked %}disabled{% endif %}>{{ field_error(errors,'label') }}</div>
+    <div class="field"><label for="active">Availability <span aria-hidden="true">*</span></label><select id="active" name="active" required aria-describedby="active-help{% if errors.get('active') %} active-error{% endif %}" {% if errors.get('active') %}aria-invalid="true"{% endif %} {% if is_locked %}disabled{% endif %}><option value="1" {% if form.get('active',reference_value.active|string)|string == '1' %}selected{% endif %}>Active</option><option value="0" {% if form.get('active',reference_value.active|string)|string == '0' %}selected{% endif %}>Inactive</option></select><p class="field-help" id="active-help">Inactive values are hidden from new selections. Existing staff profiles retain their current reference.</p>{{ field_error(errors,'active') }}</div>
+  </div>
+  <div class="notice notice-info reference-impact"><span>{{ icon('users',18) }}</span><p><strong>{{ usage_count }} current staff profile{{ '' if usage_count == 1 else 's' }}</strong> {{ 'uses' if usage_count == 1 else 'use' }} this value. Check the effect on those profiles before changing its shared label.</p></div>
+  <div class="form-actions"><a class="button button-secondary" href="{{ url_for('settings_admin', _anchor='reference-group-' + reference_value.group_name) }}">Cancel</a><button class="button button-primary" type="submit" {% if not edit_token or is_locked %}disabled{% endif %}>{{ icon('check',18) }}Save changes</button></div>
+</form>
+{% endblock %}

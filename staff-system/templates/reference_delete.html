@@ -1,0 +1,24 @@
+{% extends 'base.html' %}
+{% from 'macros.html' import icon, csrf with context %}
+{% block title %}Delete reference value{% endblock %}
+{% block breadcrumb %}Delete reference value{% endblock %}
+{% block content %}
+{% set errors = errors|default({}) %}
+{% set category = {'departments':'Department','positions':'Position','locations':'Work location','employment_types':'Employment type','statuses':'Staff status'}.get(reference_value.group_name, reference_value.group_name) %}
+{% set is_locked = reference_value.group_name == 'employment_types' or locked|default(false) %}
+<a class="back-link" href="{{ url_for('settings_admin', _anchor='reference-group-' + reference_value.group_name) }}">Back to reference data</a>
+<section class="page-header"><div><span class="eyebrow">Workspace administration · {{ category }}</span><h1>Delete reference value</h1><p>Review this shared value before confirming deletion.</p></div><span class="access-label">{{ icon('shield',17) }}Administrator only</span></section>
+{% if errors %}<div class="notice notice-error" role="alert"><p>{{ errors.get('_form') or errors.get('form') or 'The value could not be deleted. Reload it and review its staff references.' }}</p></div>{% endif %}
+{% if errors.get('_form') and not edit_token %}<p class="reference-reload"><a class="button button-secondary" href="{{ url_for('reference_delete', reference_id=reference_value.id) }}">Reload latest value</a></p>{% endif %}
+<section class="panel form-section reference-edit-form">
+  <div class="form-section-header"><span class="section-icon">{{ icon('settings',22) }}</span><div><h2>{{ reference_value.label }}</h2><p>{{ category }} reference value</p></div></div>
+  <dl class="reference-identity"><div><dt>Reference code</dt><dd class="monospace">{{ reference_value.code }}</dd></div><div><dt>Reference ID</dt><dd>{{ reference_value.id }}</dd></div><div><dt>Availability</dt><dd>{{ 'Active' if reference_value.active else 'Inactive' }}</dd></div></dl>
+  {% if is_locked %}<div class="notice notice-info reference-impact"><p>Employment types are fixed as Full-time, Part-time and Internship. They cannot be edited or deleted here.</p></div>
+  {% elif usage_count > 0 %}<div class="notice notice-warning reference-impact" role="status"><p><strong>Deletion is blocked.</strong> This value is used by {{ usage_count }} current staff profile{{ '' if usage_count == 1 else 's' }}. Deactivate it to hide it from new selections while keeping existing profiles linked, or review those profiles before deleting.</p></div><p class="reference-reload"><a class="button button-secondary" href="{{ url_for('reference_edit', reference_id=reference_value.id) }}">{{ icon('edit',16) }}Edit value to deactivate</a></p>
+  {% else %}<div class="notice notice-warning reference-impact"><p><strong>No current staff profiles use this value.</strong> Confirming deletion removes it from the reference list and future selections. No staff profiles will be deleted.</p></div>{% endif %}
+  <form method="post" action="{{ url_for('reference_delete', reference_id=reference_value.id) }}">
+    {{ csrf() }}<input type="hidden" name="edit_token" value="{{ edit_token }}">
+    <div class="form-actions"><a class="button button-secondary" href="{{ url_for('settings_admin', _anchor='reference-group-' + reference_value.group_name) }}">Cancel</a><button class="button button-danger-subtle" type="submit" {% if usage_count > 0 or is_locked or not edit_token %}disabled{% endif %}>Confirm deletion</button></div>
+  </form>
+</section>
+{% endblock %}

@@ -1,0 +1,73 @@
+{% extends 'base.html' %}
+{% set page_title = 'Employee Management' %}
+{% set page_script = 'employees.js' %}
+
+{% block content %}
+<main class="main-content" id="main">
+    <h1 class="fw-bold">Employee Management</h1>
+    <p class="text-muted mb-4">View current employee references from the Staff workspace. Maintain master profiles there.</p>
+    <div class="alert alert-info">Employee identity is provided by the Staff workspace. Contact details are not shared with this module.</div>
+    <!-- Statistics -->
+    <div class="row g-3 mb-4">
+        <div class="col-md-4">
+            <div class="stat-card">
+                <p class="text-muted">Total Employees</p>
+                <h2 class="text-primary" id="totalEmployees">--</h2>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="stat-card">
+                <p class="text-muted">Active Employees</p>
+                <h2 class="text-success" id="activeEmployees">--</h2>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="stat-card">
+                <p class="text-muted">Other Staff Statuses</p>
+                <h2 class="text-secondary" id="inactiveEmployees">--</h2>
+            </div>
+        </div>
+    </div>
+    <!-- Employee Directory -->
+    <section class="content-card">
+        <h3 class="mb-4">Employee Directory</h3>
+        <!-- Search and Filters -->
+        <div class="row g-3 mb-4">
+            <div class="col-md-5">
+                <label for="searchInput" class="form-label">Search</label>
+                <input type="text" class="form-control" id="searchInput" placeholder="Search name or Staff ID">
+            </div>
+            <div class="col-md-4">
+                <label for="departmentFilter" class="form-label">Department</label>
+                <select class="form-select" id="departmentFilter">
+                    <option value="">All Departments</option>
+                </select>
+            </div>
+            <div class="col-md-3">
+                <label for="statusFilter" class="form-label">Status</label>
+                <select class="form-select" id="statusFilter">
+                    <option value="">All statuses</option>
+                </select>
+            </div>
+        </div>
+        <p id="errorMessage" class="text-danger" role="alert"></p>
+        <!-- Employee Table -->
+        <div class="table-responsive">
+            <table class="table table-hover">
+                <thead>
+                    <tr>
+                        <th>Staff ID</th>
+                        <th>Name</th>
+                        <th>Department</th>
+                        <th>Position</th>
+                        <th>Status</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+                <tbody id="employeeTable"></tbody>
+            </table>
+        </div>
+        <p class="text-muted small" id="resultCount"></p>
+    </section>
+</main>
+{% endblock %}

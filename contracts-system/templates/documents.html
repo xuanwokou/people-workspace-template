@@ -1,0 +1,77 @@
+{% extends 'base.html' %}
+{% set page_title = 'Personnel Documents' %}
+{% set page_script = 'documents.js' %}
+
+{% block content %}
+<main class="main-content" id="main">
+    <header class="page-header">
+        <div>
+            <h1>Personnel Documents</h1>
+            <p class="muted">Manage and organise employee documents.</p>
+        </div>
+        <a href="/documents/upload" class="button">+ Upload Document</a>
+    </header>
+    <div class="info-notice">This workspace stores personnel files and links them to profiles in the Staff workspace.</div>
+    <!-- Document statistics -->
+    <div class="statistics">
+        <div class="stat-card">
+            <p>Total Documents</p>
+            <h2 id="totalDocuments">--</h2>
+        </div>
+        <div class="stat-card">
+            <p>Employees with Documents</p>
+            <h2 id="employeesWithDocuments">--</h2>
+        </div>
+        <div class="stat-card">
+            <p>Document Categories</p>
+            <h2 id="totalCategories">--</h2>
+        </div>
+    </div>
+    <p class="error" id="statisticsError" role="alert"></p>
+    <!-- Document directory -->
+    <section class="content-card">
+        <h3>Document Directory</h3>
+        <div class="filters">
+            <div>
+                <label for="searchInput">Search</label>
+                <input type="text" id="searchInput" placeholder="Search document or employee">
+            </div>
+            <div>
+                <label for="categoryFilter">Document Category</label>
+                <select id="categoryFilter">
+                    <option value="">All Categories</option>
+                </select>
+            </div>
+            <div>
+                <label for="employeeFilter">Employee</label>
+                <select id="employeeFilter">
+                    <option value="">All Employees</option>
+                </select>
+            </div>
+        </div>
+        <p class="error" id="filterError" role="alert"></p>
+        <p class="error" id="errorMessage" role="alert"></p>
+        <div class="table-container">
+            <table>
+                <thead>
+                    <tr>
+                        <th>File Name</th>
+                        <th>Staff ID</th>
+                        <th>Employee</th>
+                        <th>Category</th>
+                        <th>Uploaded At</th>
+                        <th>Notes</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+                <tbody id="documentTable">
+                    <tr>
+                        <td colspan="7" class="empty-state">Loading documents...</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+        <p class="muted" id="resultCount"></p>
+    </section>
+</main>
+{% endblock %}

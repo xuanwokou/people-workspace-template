@@ -1,0 +1,21 @@
+{% extends 'base.html' %}
+{% from 'macros.html' import icon, csrf with context %}
+{% block title %}Restore history entry{% endblock %}
+{% block breadcrumb %}Restore history entry{% endblock %}
+{% block content %}
+{% set errors=errors|default({}) %}
+<a class="back-link" href="{{ url_for('staff_detail',staff_pk=staff.id,_anchor='deleted-history') }}">Back to deleted history entries</a>
+<section class="page-header"><div><span class="eyebrow">Employment history · {{ staff.staff_id }}</span><h1>Restore history entry</h1><p>Review the deleted entry for {{ staff.full_name }} before restoring it.</p></div></section>
+{% if errors %}<div class="notice notice-error" role="alert"><p>{{ errors.get('_form') or errors.get('form') or 'The entry could not be restored. Reload the latest entry and try again.' }}</p></div>{% endif %}
+{% if not action_token %}<p class="reference-reload"><a class="button button-secondary" href="{{ url_for('staff_history_restore',staff_pk=staff.id,history_id=history_entry.id) }}">Reload latest entry</a></p>{% endif %}
+<section class="panel form-section history-edit-form">
+  <div class="form-section-header"><span class="section-icon">{{ icon('calendar',22) }}</span><div><h2>Entry to restore</h2><p>The original recorded date and creator are retained.</p></div></div>
+  <dl class="reference-identity"><div><dt>Effective date</dt><dd>{{ history_entry.effective_date }}</dd></div><div><dt>Entry type</dt><dd>{{ history_entry.change_type|replace('_',' ')|title }}</dd></div>{% if history_entry.actor or history_entry.created_by_name %}<div><dt>Recorded by</dt><dd>{{ history_entry.actor or history_entry.created_by_name }}</dd></div>{% endif %}{% if history_entry.created_at %}<div><dt>Originally recorded</dt><dd>{{ history_entry.created_at }}</dd></div>{% endif %}{% if history_entry.deleted_actor %}<div><dt>Deleted by</dt><dd>{{ history_entry.deleted_actor }}</dd></div>{% endif %}{% if history_entry.deleted_at %}<div><dt>Deleted at</dt><dd>{{ history_entry.deleted_at }}</dd></div>{% endif %}</dl>
+  <div class="history-entry-preview"><h3>Description</h3><p>{{ history_entry.description }}</p></div>
+  <div class="notice notice-info reference-impact"><p>Restoring returns this entry to the employment history timeline. The current staff profile will stay unchanged.</p></div>
+  <form method="post" action="{{ url_for('staff_history_restore',staff_pk=staff.id,history_id=history_entry.id) }}">
+    {{ csrf() }}<input type="hidden" name="action_token" value="{{ action_token }}">
+    <div class="form-actions"><a class="button button-secondary" href="{{ url_for('staff_detail',staff_pk=staff.id,_anchor='deleted-history') }}">Cancel</a><button class="button button-primary" type="submit" {% if not action_token %}disabled{% endif %}>{{ icon('check',18) }}Restore entry</button></div>
+  </form>
+</section>
+{% endblock %}

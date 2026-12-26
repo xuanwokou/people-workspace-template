@@ -1,0 +1,11 @@
+<section class="panel"><div class="panel-header"><div><h2>Information completeness</h2><p>Review the checklist without treating optional personal information as mandatory.</p></div></div><a class="button button-secondary" href="{{ url_for('staff_completeness',staff_pk=staff.id) }}">Review information checklist</a></section>
+{% for title,keys in profile_sections %}
+<section class="panel"><div class="panel-header"><div><h2>{{ title }}</h2><p>Restricted to HR editors and administrators</p></div></div><dl class="detail-grid">
+  {% for key in keys %}<div><dt>{{ profile_labels[key] }}</dt><dd>{% set value=staff.get(key,'') %}{% if value %}{% for line in value.splitlines() %}{{ line }}{% if not loop.last %}<br>{% endif %}{% endfor %}{% else %}Not recorded{% endif %}</dd></div>{% endfor %}
+</dl></section>
+{% endfor %}
+<section class="panel"><div class="panel-header"><div><h2>Restricted document checklist</h2><p>Status and secure references only. No identity, tax or insurance numbers are stored in this checklist.</p></div></div>
+<div class="table-wrap"><table><thead><tr><th scope="col">Document</th><th scope="col">Status</th><th scope="col">File reference</th></tr></thead><tbody>
+{% for item in documents %}<tr><td>{{ item.label }}</td><td>{{ dict(document_statuses).get(item.status,'Not recorded') }}</td><td>{% if item.document_url %}<a href="{{ item.document_url }}" target="_blank" rel="noopener noreferrer">Open secure reference</a>{% else %}Not linked{% endif %}</td></tr>{% endfor %}
+</tbody></table></div></section>
+<section class="panel"><div class="panel-header"><div><h2>Personnel and contracts</h2><p>Current contract dates and signed contracts are maintained in the Contract workspace. Use View contracts to open this employee's related records.</p></div></div></section>

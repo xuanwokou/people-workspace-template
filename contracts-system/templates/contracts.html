@@ -1,0 +1,82 @@
+{% extends 'base.html' %}
+{% set page_title = 'Contract Management' %}
+{% set page_script = 'contracts.js' %}
+
+{% block content %}
+<main class="main-content" id="main">
+    <header class="page-header">
+        <div>
+            <h1>Contract Management</h1>
+            <p class="muted">Manage employment contracts and monitor expiry dates.</p>
+        </div>
+        <a href="/contracts/add" class="button manage-only">+ Add Contract</a>
+    </header>
+    <!-- Contract statistics -->
+    <div class="statistics">
+        <div class="stat-card">
+            <p>Total Contracts</p>
+            <h2 class="blue" id="totalContracts">--</h2>
+        </div>
+        <div class="stat-card">
+            <p>Active Contracts</p>
+            <h2 class="green" id="activeContracts">--</h2>
+        </div>
+        <div class="stat-card">
+            <p>Expiring Soon</p>
+            <h2 class="orange" id="expiringContracts">--</h2>
+        </div>
+        <div class="stat-card">
+            <p>Expired Contracts</p>
+            <h2 class="red" id="expiredContracts">--</h2>
+        </div>
+        <div class="stat-card">
+            <p>Pending Contracts</p>
+            <h2 class="gray" id="pendingContracts">--</h2>
+        </div>
+    </div>
+    <!-- Expiry reminder -->
+    <div class="warning-box" id="expiryWarning" hidden>
+    </div>
+    <!-- Contract directory -->
+    <section class="content-card">
+        <h3 id="contract-directory-title">Contract Directory</h3>
+        <div class="filters">
+            <div>
+                <label for="searchInput">Search</label>
+                <input type="text" id="searchInput" placeholder="Search contract, employee or Staff ID">
+            </div>
+            <div>
+                <label for="statusFilter">Status</label>
+                <select id="statusFilter">
+                    <option value="">All statuses</option>
+                    <option value="Active">Active</option>
+                    <option value="Expiring Soon">Expiring Soon</option>
+                    <option value="Expired">Expired</option>
+                    <option value="Pending">Pending</option>
+                </select>
+            </div>
+        </div>
+        <p class="error" id="statisticsError" role="alert"></p>
+        <p class="error" id="errorMessage" role="alert"></p>
+        <div class="table-container contract-directory" role="region" aria-labelledby="contract-directory-title" tabindex="0">
+            <table aria-labelledby="contract-directory-title">
+                <thead>
+                    <tr>
+                        <th scope="col">Contract No.</th>
+                        <th scope="col">Staff ID</th>
+                        <th scope="col">Employee</th>
+                        <th scope="col">Type</th>
+                        <th scope="col">Start date</th>
+                        <th scope="col">End date</th>
+                        <th scope="col">Remaining</th>
+                        <th scope="col">Status</th>
+                        <th scope="col">Action</th>
+                    </tr>
+                </thead>
+                <tbody id="contractTable"></tbody>
+            </table>
+        </div>
+        <p class="muted" id="resultCount" role="status"></p>
+    </section>
+</main>
+{% endblock %}

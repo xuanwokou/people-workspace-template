@@ -1,0 +1,24 @@
+{% extends 'base.html' %}
+{% from 'macros.html' import icon, csrf, field_error with context %}
+{% block title %}Edit history entry{% endblock %}
+{% block breadcrumb %}Edit history entry{% endblock %}
+{% block content %}
+{% set form = form|default({}) %}{% set errors = errors|default({}) %}
+<a class="back-link" href="{{ url_for('staff_detail', staff_pk=staff.id, _anchor='employment-history') }}">Back to employment history</a>
+<section class="page-header"><div><span class="eyebrow">Employment history · {{ staff.staff_id }}</span><h1>Edit history entry</h1><p>Update the recorded entry for {{ staff.full_name }}.</p></div><span class="required-note">Fields marked <span aria-hidden="true">*</span> are required</span></section>
+{% if errors %}<div class="notice notice-error" role="alert" id="history-form-error"><p>{{ errors.get('_form') or errors.get('form') or 'Review the highlighted fields before saving.' }}</p></div>{% endif %}
+{% if errors.get('_form') and not edit_token %}<p class="reference-reload"><a class="button button-secondary" href="{{ url_for('staff_history_edit', staff_pk=staff.id, history_id=history_entry.id) }}">Reload latest entry</a></p>{% endif %}
+<form class="panel form-section history-edit-form" method="post" action="{{ url_for('staff_history_edit', staff_pk=staff.id, history_id=history_entry.id) }}">
+  {{ csrf() }}
+  <input type="hidden" name="edit_token" value="{{ edit_token }}">
+  <div class="form-section-header"><span class="section-icon">{{ icon('calendar',22) }}</span><div><h2>History details</h2><p>Use the business-effective date and a clear, factual description.</p></div></div>
+  <div class="form-grid">
+    <div class="field"><label for="effective_date">Effective date <span aria-hidden="true">*</span></label><input type="date" id="effective_date" name="effective_date" value="{{ form.get('effective_date','') }}" required {% if errors.get('effective_date') %}aria-invalid="true" aria-describedby="effective_date-error"{% endif %}>{{ field_error(errors,'effective_date') }}</div>
+    <div class="field"><label for="change_type">Entry type <span aria-hidden="true">*</span></label><select id="change_type" name="change_type" required {% if errors.get('change_type') %}aria-invalid="true" aria-describedby="change_type-error"{% endif %}><option value="">Select entry type</option>{% for value,label in [('employment','Employment change'),('status','Status change'),('department','Department change'),('position','Position change'),('note','General note')] %}<option value="{{ value }}" {% if form.get('change_type') == value %}selected{% endif %}>{{ label }}</option>{% endfor %}</select>{{ field_error(errors,'change_type') }}</div>
+    <div class="field field-full"><label for="description">Description <span aria-hidden="true">*</span></label><textarea id="description" name="description" rows="7" maxlength="2000" required aria-describedby="description-help{% if errors.get('description') %} description-error{% endif %}" {% if errors.get('description') %}aria-invalid="true"{% endif %}>{{ form.get('description','') }}</textarea><p class="field-help" id="description-help">Up to 2000 characters. Include only necessary, authorized employment information.</p>{{ field_error(errors,'description') }}</div>
+  </div>
+  <div class="notice notice-info history-edit-note"><span>{{ icon('info',18) }}</span><p>Saving this history entry does not change the current staff profile. Use Edit profile to update current employment details.</p></div>
+  {% if history_entry.created_at or history_entry.actor or history_entry.created_by_name %}<dl class="history-record-info">{% if history_entry.created_at %}<div><dt>Originally recorded</dt><dd><time datetime="{{ history_entry.created_at }}">{{ history_entry.created_at }}</time></dd></div>{% endif %}{% if history_entry.actor or history_entry.created_by_name %}<div><dt>Recorded by</dt><dd>{{ history_entry.actor or history_entry.created_by_name }}</dd></div>{% endif %}</dl>{% endif %}
+  <div class="form-actions"><a class="button button-secondary" href="{{ url_for('staff_detail', staff_pk=staff.id, _anchor='employment-history') }}">Cancel</a><button class="button button-primary" type="submit" {% if not edit_token %}disabled{% endif %}>{{ icon('check',18) }}Save changes</button></div>
+</form>
+{% endblock %}

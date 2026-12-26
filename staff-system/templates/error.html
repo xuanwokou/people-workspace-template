@@ -1,0 +1,4 @@
+{% extends 'base.html' %}
+{% from 'macros.html' import icon with context %}
+{% block title %}{{ code }} · Something needs attention{% endblock %}{% block breadcrumb %}Workspace{% endblock %}
+{% block content %}<section class="error-page"><span class="section-icon">{{ icon('shield' if code in [401,403] else 'file',30) }}</span><span class="eyebrow">Error {{ code }}</span><h1>{{ 'Access restricted' if code in [401,403] else ('Page not found' if code == 404 else 'Something needs attention') }}</h1><p>{{ message }}</p><a class="button button-primary" href="{{ url_for('dashboard') if current_user else url_for('login') }}">{{ 'Return to overview' if current_user else 'Return to sign in' }}</a></section>{% endblock %}

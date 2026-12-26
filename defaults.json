@@ -1,0 +1,35 @@
+{
+  "name": "People Workspace",
+  "accent": "#2455A5",
+  "staff_port": 5055,
+  "contracts_port": 5000,
+  "expiry_days": 30,
+  "references": {
+    "departments": {
+      "operations": "Operations",
+      "engineering": "Engineering",
+      "finance": "Finance",
+      "people": "People"
+    },
+    "positions": {
+      "coordinator": "Coordinator",
+      "manager": "Manager",
+      "specialist": "Specialist",
+      "assistant": "Assistant"
+    },
+    "locations": {
+      "office": "Main office",
+      "field": "Field assignment",
+      "remote": "Remote"
+    }
+  },
+  "contract_types": [
+    "Permanent", "Fixed-term", "Casual", "Internship", "Other"
+  ],
+  "document_types": [
+    "ID Card", "Family Card", "Tax ID", "Health Insurance", "Employment Insurance",
+    "Personnel Detail Data", "Code of Conduct", "Identification", "Education Certificate",
+    "Professional Certificate", "Visa & Work Permit", "Training Record",
+    "Performance Review", "Onboarding Document", "Other"
+  ]
+}

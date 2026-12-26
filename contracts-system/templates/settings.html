@@ -1,0 +1,131 @@
+{% extends 'base.html' %}
+{% set page_title = 'Settings' %}
+{% set page_script = 'settings.js' %}
+
+{% block content %}
+<main class="main-content" id="main">
+    <header class="page-header">
+        <div>
+            <h1>Settings</h1>
+            <p class="muted">Manage system users and permissions.</p>
+        </div>
+        <button class="button" id="createUserButton" disabled>+ Create User</button>
+    </header>
+    <!-- Statistics -->
+    <section class="statistics">
+        <div class="stat-card">
+            <p class="muted">Total Users</p>
+            <h2 id="totalUsers">--</h2>
+        </div>
+        <div class="stat-card">
+            <p class="muted">Active Users</p>
+            <h2 id="activeUsers">--</h2>
+        </div>
+        <div class="stat-card">
+            <p class="muted">Inactive Users</p>
+            <h2 id="inactiveUsers">--</h2>
+        </div>
+    </section>
+    <div id="pageMessage" class="message" role="status" hidden>
+    </div>
+    <!-- User directory -->
+    <section class="content-card">
+        <h3>User Management</h3>
+        <p class="muted">Administrator access only.</p>
+        <div class="filters">
+            <div>
+                <label for="searchInput">Search Users</label>
+                <input type="text" id="searchInput" placeholder="Username, name or email">
+            </div>
+            <div>
+                <label for="roleFilter">User Role</label>
+                <select id="roleFilter">
+                    <option value="">All Roles</option>
+                    <option value="Admin">Admin</option>
+                    <option value="HR">HR</option>
+                    <option value="Viewer">Viewer</option>
+                </select>
+            </div>
+        </div>
+        <div class="table-container">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Username</th>
+                        <th>Full Name</th>
+                        <th>Email</th>
+                        <th>Role</th>
+                        <th>Status</th>
+                        <th>Last Login</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+                <tbody id="userTable">
+                    <tr>
+                        <td colspan="7" class="empty-state">Loading users...</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+        <p class="muted" id="resultCount"></p>
+    </section>
+</main>
+<!-- Create and edit user dialog -->
+<dialog id="userDialog">
+    <h2 id="dialogTitle">Create User</h2>
+    <div id="dialogError" class="message error-message" role="alert" hidden>
+    </div>
+    <form id="userForm">
+        <div class="form-group">
+            <label for="username">Username</label>
+            <input id="username" maxlength="80" autocomplete="off" required>
+        </div>
+        <div class="form-group">
+            <label for="fullName">Full Name</label>
+            <input id="fullName" maxlength="150" required>
+        </div>
+        <div class="form-group">
+            <label for="email">Email</label>
+            <input type="email" id="email" maxlength="150" required>
+        </div>
+        <div class="form-group">
+            <label for="userRole">Role</label>
+            <select id="userRole" required>
+                <option value="Viewer">Viewer</option>
+                <option value="HR">HR</option>
+                <option value="Admin">Admin</option>
+            </select>
+        </div>
+        <div class="form-group" id="passwordGroup">
+            <label for="password">Password</label>
+            <input type="password" id="password" minlength="12" maxlength="1024" autocomplete="new-password">
+            <p class="muted">At least 12 characters.</p>
+        </div>
+        <div class="form-actions">
+            <button type="button" class="button secondary-button" id="cancelUserButton">Cancel</button>
+            <button type="submit" class="button" id="saveUserButton">Save User</button>
+        </div>
+    </form>
+</dialog>
+<!-- Password reset dialog -->
+<dialog id="passwordDialog">
+    <h2>Reset Password</h2>
+    <p class="muted" id="resetUserName"></p>
+    <div id="passwordError" class="message error-message" role="alert" hidden>
+    </div>
+    <form id="passwordForm">
+        <div class="form-group">
+            <label for="newPassword">New Password</label>
+            <input type="password" id="newPassword" minlength="12" maxlength="1024" autocomplete="new-password" required>
+        </div>
+        <div class="form-group">
+            <label for="confirmPassword">Confirm Password</label>
+            <input type="password" id="confirmPassword" minlength="12" maxlength="1024" autocomplete="new-password" required>
+        </div>
+        <div class="form-actions">
+            <button type="button" class="button secondary-button" id="cancelPasswordButton">Cancel</button>
+            <button type="submit" class="button" id="resetPasswordButton">Reset Password</button>
+        </div>
+    </form>
+</dialog>
+{% endblock %}
